@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Problems · AI Gold</title>
+
+    <style>
+        body {
+            background: #0b0b0b;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+        }
+
+        .problem {
+            background: #151515;
+            border: 1px solid rgba(212,175,55,0.3);
+            padding: 18px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .problem:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(212,175,55,0.4);
+        }
+
+        .difficulty {
+            float: right;
+            font-weight: bold;
+        }
+
+        .easy { color: #4caf50; }
+        .medium { color: #ff9800; }
+        .hard { color: #f44336; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📚 Coding Problems</h1>
+
+    <div class="problem" onclick="openProblem('Two Sum')">
+        Two Sum
+        <span class="difficulty easy">Easy</span>
+    </div>
+
+    <div class="problem" onclick="openProblem('Palindrome')">
+        Palindrome Check
+        <span class="difficulty medium">Medium</span>
+    </div>
+
+    <div class="problem" onclick="openProblem('Fibonacci')">
+        Fibonacci Series
+        <span class="difficulty hard">Hard</span>
+    </div>
+
+</div>
+
+<script>
+function openProblem(name) {
+    localStorage.setItem("problem", name);
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

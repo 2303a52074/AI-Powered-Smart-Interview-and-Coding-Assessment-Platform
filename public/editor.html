@@ -1,0 +1,103 @@
+<!--Develop a coding editor interface using Monaco Editor with multi-language support -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Smart · Coding Arena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.34.1/min/vs/editor/editor.main.min.css">
+    <style>
+        :root { --primary: #7c5cff; --bg: #0c0b1a; --glass: rgba(255,255,255,0.05); }
+        body { margin: 0; background: var(--bg); color: white; font-family: 'Inter', sans-serif; height: 100vh; overflow: hidden; }
+        
+        .layout { display: flex; height: 100vh; }
+        
+        /* Left Panel: Problem Stats */
+        .problem-side { width: 40%; padding: 30px; border-right: 1px solid rgba(255,255,255,0.1); overflow-y: auto; background: rgba(15,15,30,0.5); }
+        .difficulty { color: #4ecdc4; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; }
+        
+        /* Right Panel: Editor & Console */
+        .editor-side { flex: 1; display: flex; flex-direction: column; position: relative; }
+        .toolbar { padding: 10px 20px; background: #16162a; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
+        #monaco-editor { flex: 1; border-bottom: 2px solid #333; }
+        
+        /* Console/Terminal Area */
+        .console { height: 200px; background: #050505; padding: 15px; font-family: 'Fira Code', monospace; font-size: 14px; overflow-y: auto; }
+        .output-line { color: #aaa; margin-bottom: 5px; }
+        .output-success { color: #4ecdc4; }
+        .output-error { color: #ff6b6b; }
+
+        .btn-run { background: #7c5cff; border: none; color: white; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-ai { background: linear-gradient(90deg, #ff6b9d, #7c5cff); border: none; color: white; padding: 8px 20px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+    <div class="problem-side">
+        <span class="difficulty">Medium</span>
+        <h1>Two Sum Challenge</h1>
+        <p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return indices of the two numbers such that they add up to <code>target</code>.</p>
+        <div style="background: var(--glass); padding: 15px; border-radius: 10px; margin-top: 20px;">
+            <strong>Example:</strong><br>
+            Input: [2, 7, 11, 15], Target: 9<br>
+            Output: [0, 1]
+        </div>
+    </div>
+
+    <div class="editor-side">
+        <div class="toolbar">
+            <select style="background: #333; color: white; border: none; padding: 5px 10px; border-radius: 4px;">
+                <option>JavaScript</option>
+                <option>Python</option>
+            </select>
+            <div>
+                <button class="btn-ai" onclick="getAIHint()"><i class="fas fa-brain"></i> AI Hint</button>
+                <button class="btn-run" onclick="submitCode()">Run Code <i class="fas fa-play"></i></button>
+            </div>
+        </div>
+        
+        <div id="monaco-editor"></div>
+
+        <div class="console" id="console-output">
+            <div class="output-line">> Console initialized. Ready for input.</div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.34.1/min/vs/loader.min.js"></script>
+<script>
+    require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.34.1/min/vs' }});
+    let editor;
+
+    require(['vs/editor/editor.main'], function() {
+        editor = monaco.editor.create(document.getElementById('monaco-editor'), {
+            value: "function twoSum(nums, target) {\n    // Type your solution here\n    \n}",
+            language: 'javascript',
+            theme: 'vs-dark',
+            automaticLayout: true,
+            fontSize: 16
+        });
+    });
+
+    async function submitCode() {
+        const code = editor.getValue();
+        const outputDiv = document.getElementById('console-output');
+        outputDiv.innerHTML += `<div class="output-line">> Running test cases...</div>`;
+
+        const response = await fetch('/api/coding/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code, language: 'javascript' })
+        });
+        const result = await response.json();
+        
+        if(result.success) {
+            outputDiv.innerHTML += `<div class="output-success">✓ Test Cases Passed! Output: ${result.output}</div>`;
+        } else {
+            outputDiv.innerHTML += `<div class="output-error">✗ Error: ${result.error}</div>`;
+        }
+    }
+</script>
+</body>
+</html>
