@@ -1,7 +1,6 @@
 /*Create a Node.js Express server for an AI-powered interview platform 
 with middleware, routes, and MongoDB connection.*/
 require('dotenv').config();
-console.log('HF_TOKEN present?', process.env.HF_TOKEN ? '✅ YES' : '❌ NO');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
